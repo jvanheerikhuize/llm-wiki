@@ -2,7 +2,7 @@
 
 ## Overview
 
-The ASDLC Knowledge Base is a **data-first repository**: the knowledge is a tree
+The LLM Wiki Knowledge Base is a **data-first repository**: the knowledge is a tree
 of plain markdown files, and a small stdlib+PyYAML toolchain keeps that tree
 consistent. Nothing runs as a service. The whole system is four moving parts:
 
@@ -12,7 +12,7 @@ consistent. Nothing runs as a service. The whole system is four moving parts:
 4. **The toolchain** — `kb` CLI + ingestion adapters, plus the `AGENTS.md` contract.
 
 ```
-.asdlc/knowledge/
+knowledge/
 ├── manifest.yaml         # (1) single source of truth
 ├── AGENTS.md             # agent entry point / contract
 ├── index.md              # catalog (generated blocks)

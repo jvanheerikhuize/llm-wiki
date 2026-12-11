@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://asdlc.dev/knowledge/frontmatter.schema.json",
-  "title": "ASDLC Knowledge Base \u2014 page frontmatter",
+  "$id": "https://llm-wiki.local/knowledge/frontmatter.schema.json",
+  "title": "LLM Wiki Knowledge Base \u2014 page frontmatter",
   "description": "GENERATED from manifest.yaml. Do not edit by hand.",
   "oneOf": [
     {

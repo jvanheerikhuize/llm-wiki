@@ -2,10 +2,16 @@
 """kb — the single CLI to interact with the knowledge base.
 
     kb scaffold          regenerate structure from manifest.yaml
+    kb scaffold --to <target-repo> [--dir knowledge] [--name "..."]
+                         initialize a clean, empty KB inside another repository
     kb new <type> <id>   stamp a page from _templates/<type>.md (--title "...")
     kb search <query>    BM25 ranked search with read-time confidence decay
     kb context <query>   token-budgeted context pack with provenance and reach
     kb eval              evaluate retrieval against _eval/golden.json
+    kb candidates        nearest-neighbour pairs for paraphrase/contradiction review
+    kb judge <a> <b> <verdict> [--agreement agree|contradict] [--note "..."]
+                         record a two-axis judgement for a candidate pair
+    kb mcp [--read-only] serve the knowledge base over stdio MCP (JSON-RPC 2.0)
     kb ingest            batch-ingest every file dropped in inbox/
     kb ingest <path>     convert one raw file and scaffold a source page
     kb ingest <url>      fetch + snapshot a web page, then ingest it
@@ -67,7 +73,7 @@ def main(argv: list[str]) -> int:
     cmd, rest = argv[0], argv[1:]
     if cmd == "scaffold":
         import scaffold
-        return scaffold.main()
+        return scaffold.main(rest)
     if cmd == "new":
         import new
         if len(rest) < 2:
@@ -89,6 +95,15 @@ def main(argv: list[str]) -> int:
     if cmd == "eval":
         import eval_cmd
         return eval_cmd.main(rest)
+    if cmd == "candidates":
+        import candidates
+        return candidates.main_candidates(rest)
+    if cmd == "judge":
+        import candidates
+        return candidates.main_judge(rest)
+    if cmd == "mcp":
+        import mcp_server
+        return mcp_server.main(rest)
     if cmd == "lint":
         import lint
         return lint.run(strict="--strict" in rest)

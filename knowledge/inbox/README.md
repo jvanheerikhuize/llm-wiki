@@ -1,7 +1,7 @@
 # Inbox — the ingestion drop-zone
 
 Drop any file(s) here — PDFs, Word/PowerPoint/Excel, HTML, plain text, markdown —
-then run one command from `.asdlc/knowledge/`:
+then run one command from `knowledge/`:
 
 ```bash
 python3 tools/kb.py ingest        # no arguments = ingest everything in this folder

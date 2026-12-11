@@ -1,9 +1,9 @@
 # Purpose
 
-**Problem:** AI-assisted software delivery (ASDLC framework) requires a knowledge base of patterns, decision trees, and domain-specific terminology, but no system exists to maintain it as a living document with search and wikilink traversal.
+**Problem:** Projects and agents working on external domains need a persistent, file-based reference wiki of sources, entities, and concepts with ranked search, confidence decay, contradiction review, and wikilink traversal — without running a database or vector service.
 
-**Audience:** Framework users, Claude Code agents, and teams implementing ASDLC processes who need authoritative reference material on framework concepts.
+**Audience:** Developers, researchers, and AI coding agents who need a reusable, scaffoldable domain-wiki template with a deterministic CLI and stdio MCP interface.
 
-**Key constraints:** Must be searchable (BM25 ranking), support wikilinks for navigation, auto-generate from a canonical source (no manual sync), and maintain backward compatibility as the framework evolves.
+**Key constraints:** Must be searchable (BM25 ranking with read-time confidence decay), support wikilinks for navigation, auto-generate schema and templates from a canonical manifest, expose a read-only-capable stdio MCP server, and scaffold cleanly into target repositories.
 
-**Success metric:** A user or agent can search for an ASDLC concept (e.g., "gate taxonomy"), find authoritative documentation with embedded examples, and follow links to related concepts without hunting through scattered docs.
+**Success metric:** A user or agent can scaffold a clean knowledge base into any repository, ingest sources, retrieve a token-budgeted context pack or BM25-ranked page via CLI or MCP, and review paraphrase/contradiction candidates without hunting through scattered docs.
