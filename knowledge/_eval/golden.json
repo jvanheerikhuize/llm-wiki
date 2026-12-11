@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "rule": "Write each query the way a user or agent would naturally ask it, NOT by copying the page slug or title. File each query honestly at whatever it scores without rewording it to force rank 1.",
+  "queries": [
+    {
+      "query": "how can an autonomous agent retain lessons and facts across separate sessions",
+      "expect": "agentic-memory",
+      "also_ok": ["knowledge-management-for-llms"]
+    },
+    {
+      "query": "why do vector indexes trade exactness for sub-linear lookup speed at scale",
+      "expect": "approximate-nearest-neighbor",
+      "also_ok": ["hnsw-malkov-2016", "vector-database"]
+    },
+    {
+      "query": "how should long documents be split into pieces before indexing",
+      "expect": "chunking"
+    },
+    {
+      "query": "how do you decide what information fits inside a model prompt window",
+      "expect": "context-engineering"
+    },
+    {
+      "query": "how is text turned into dense numeric vectors for similarity comparison",
+      "expect": "embeddings",
+      "also_ok": ["sentence-bert-2019"]
+    },
+    {
+      "query": "how do you answer global summarization questions over entities and communities",
+      "expect": "graph-rag",
+      "also_ok": ["graphrag-edge-2024"]
+    },
+    {
+      "query": "why do language models fabricate confident claims not backed by sources",
+      "expect": "hallucination"
+    },
+    {
+      "query": "how do you combine keyword BM25 matching with dense vector retrieval",
+      "expect": "hybrid-search",
+      "also_ok": ["semantic-search"]
+    },
+    {
+      "query": "how are entities and typed relationships structured as nodes and edges",
+      "expect": "knowledge-graph",
+      "also_ok": ["graph-rag"]
+    },
+    {
+      "query": "instead of retrieving chunks at query time how do you compile markdown notes once",
+      "expect": "llm-wiki-pattern",
+      "also_ok": ["karpathy-llm-wiki", "llm-wiki-setup-guide-2026"]
+    },
+    {
+      "query": "what open standard connects AI assistants to external tools and data sources",
+      "expect": "model-context-protocol",
+      "also_ok": ["mcp-anthropic-2024"]
+    },
+    {
+      "query": "how does a second-stage cross-encoder reorder an initial retrieval shortlist",
+      "expect": "reranking"
+    },
+    {
+      "query": "how does a model fetch external passages at generation time instead of relying on weights",
+      "expect": "retrieval-augmented-generation",
+      "also_ok": ["rag-lewis-2020"]
+    },
+    {
+      "query": "how do you find passages by meaning rather than exact lexical overlap",
+      "expect": "semantic-search",
+      "also_ok": ["embeddings", "dpr-karpukhin-2020"]
+    },
+    {
+      "query": "what specialized datastore indexes high-dimensional vectors for nearest neighbor queries",
+      "expect": "vector-database",
+      "also_ok": ["faiss", "approximate-nearest-neighbor"]
+    },
+    {
+      "query": "what note-taking system links small atomic ideas together densely",
+      "expect": "zettelkasten",
+      "also_ok": ["obsidian"]
+    },
+    {
+      "query": "which paper teaches a model to decide when to retrieve and critique its own output",
+      "expect": "self-rag-asai-2023",
+      "also_ok": ["akari-asai"]
+    },
+    {
+      "query": "which tool converts complex PDF layouts and tables into structured text",
+      "expect": "docling",
+      "also_ok": ["markitdown"]
+    },
+    {
+      "query": "which lightweight utility turns Office files and HTML into markdown",
+      "expect": "markitdown",
+      "also_ok": ["docling"]
+    },
+    {
+      "query": "which static site generator builds a browsable web site from markdown files",
+      "expect": "mkdocs"
+    },
+    {
+      "query": "which GPU similarity library came from Facebook AI Research for billion-scale vectors",
+      "expect": "faiss",
+      "also_ok": ["faiss-johnson-2017", "meta-ai"]
+    },
+    {
+      "query": "what graph index algorithm uses hierarchical navigable small world layers",
+      "expect": "hnsw-malkov-2016",
+      "also_ok": ["yury-malkov", "approximate-nearest-neighbor"]
+    },
+    {
+      "query": "which siamese transformer network produces fast passage vectors for clustering",
+      "expect": "sentence-bert-2019",
+      "also_ok": ["nils-reimers"]
+    },
+    {
+      "query": "which EMNLP 2020 paper showed dense passage encoders beat BM25 on open-domain QA",
+      "expect": "dpr-karpukhin-2020",
+      "also_ok": ["vladimir-karpukhin"]
+    },
+    {
+      "query": "which local-first desktop app manages markdown notes with wikilinks and a graph view",
+      "expect": "obsidian",
+      "also_ok": ["zettelkasten"]
+    }
+  ]
+}

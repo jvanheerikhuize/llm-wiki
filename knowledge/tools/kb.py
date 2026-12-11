@@ -3,7 +3,9 @@
 
     kb scaffold          regenerate structure from manifest.yaml
     kb new <type> <id>   stamp a page from _templates/<type>.md (--title "...")
-    kb search <term>     ranked grep over frontmatter + body, with excerpts
+    kb search <query>    BM25 ranked search with read-time confidence decay
+    kb context <query>   token-budgeted context pack with provenance and reach
+    kb eval              evaluate retrieval against _eval/golden.json
     kb ingest            batch-ingest every file dropped in inbox/
     kb ingest <path>     convert one raw file and scaffold a source page
     kb ingest <url>      fetch + snapshot a web page, then ingest it
@@ -80,10 +82,13 @@ def main(argv: list[str]) -> int:
         return new.run(type_, id_, title=title)
     if cmd == "search":
         import search
-        if not rest:
-            print("usage: kb search <term>", file=sys.stderr)
-            return 2
-        return search.run(" ".join(rest))
+        return search.main(rest)
+    if cmd == "context":
+        import context
+        return context.main(rest)
+    if cmd == "eval":
+        import eval_cmd
+        return eval_cmd.main(rest)
     if cmd == "lint":
         import lint
         return lint.run(strict="--strict" in rest)

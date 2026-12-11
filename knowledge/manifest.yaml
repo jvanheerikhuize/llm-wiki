@@ -91,6 +91,9 @@ confidence_policy:
   unsourced_confidence_cap: 0.3   # a page with zero sources cannot exceed this
   verified_max_age_days: 180      # `status: verified` requires recent verification
   stale_after_days: 365           # unverified + untouched longer than this => stale
+  decay_grace_days: 180           # no read-time decay within this window
+  decay_half_life_days: 180       # half-life for read-time confidence decay past grace
+  decay_floor: 0.1                # lower bound for read-time decay (capped by stored score)
   bands:
     - { label: high,   min: 0.75, color: "#2f9e44" }
     - { label: medium, min: 0.45, color: "#f08c00" }
