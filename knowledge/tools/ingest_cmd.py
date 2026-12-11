@@ -241,7 +241,7 @@ def _slug_from_url(url: str) -> str:
 def _fetch_url(url: str, dest: Path) -> tuple[bool, str]:
     """Download `url` into `dest` (bytes). Returns (ok, message)."""
     req = urllib.request.Request(
-        url, headers={"User-Agent": "asdlc-knowledge kb-ingest (+stdlib urllib)"}
+        url, headers={"User-Agent": "llm-wiki kb-ingest (+stdlib urllib)"}
     )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:

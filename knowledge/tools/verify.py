@@ -74,10 +74,10 @@ def _parse_date(v):
         return None
 
 
-# Sweep states, ordered most-actionable first. The first four mirror the failures
-# `kb lint --strict` already gates on; `unverified`/`ok` are informational.
-_ORDER = ["reverify", "no-date", "stale", "unsourced", "unverified", "ok"]
-_ATTENTION = {"reverify", "no-date", "stale", "unsourced"}
+# Sweep states, ordered most-actionable first. The first five mirror the failures
+# `kb lint --strict` and standing contradictions gate on; `unverified`/`ok` are informational.
+_ORDER = ["contradicted", "reverify", "no-date", "stale", "unsourced", "unverified", "ok"]
+_ATTENTION = {"contradicted", "reverify", "no-date", "stale", "unsourced"}
 
 
 def _page_state(page, pol, today):
@@ -102,6 +102,44 @@ def _page_state(page, pol, today):
     return "unverified", f"status={status or '?'}, not yet verified"
 
 
+def sweep_status(
+    manifest: dict | None = None,
+    today: dt.date | None = None,
+    pages=None,
+    verdicts_path=None,
+) -> dict:
+    """Return structured verification health and standing contradictions."""
+    from candidates import standing_contradictions
+
+    m = manifest or load_manifest()
+    pol = m["confidence_policy"]
+    today = today or dt.date.today()
+    page_list = list(pages) if pages is not None else list(iter_pages(m))
+    contradictions = standing_contradictions(pages=page_list, verdicts_path=verdicts_path)
+    contradicted_by: dict[str, list[str]] = {}
+    for c in contradictions:
+        contradicted_by.setdefault(c["a"], []).append(c["b"])
+        contradicted_by.setdefault(c["b"], []).append(c["a"])
+
+    rows = []
+    for p in page_list:
+        if p.id in contradicted_by:
+            others = ", ".join(sorted(contradicted_by[p.id]))
+            state, note = "contradicted", f"judged to contradict {others}"
+        else:
+            state, note = _page_state(p, pol, today)
+        rows.append({"state": state, "id": p.id, "type": p.type, "note": note})
+    rows.sort(key=lambda r: (_ORDER.index(r["state"]), r["id"]))
+    counts = {s: sum(1 for r in rows if r["state"] == s) for s in _ORDER}
+    attention = sum(counts[s] for s in _ATTENTION)
+    return {
+        "rows": rows,
+        "counts": counts,
+        "attention": attention,
+        "contradictions": contradictions,
+    }
+
+
 def run_all(strict: bool = False) -> int:
     """Sweep every page's verification health, most-actionable first.
 
@@ -109,23 +147,16 @@ def run_all(strict: bool = False) -> int:
     reads to see *which* pages to re-verify next. `--strict` exits non-zero when
     any page needs attention, so a scheduled run can flag drift over time.
     """
-    m = load_manifest()
-    pol = m["confidence_policy"]
-    today = dt.date.today()
-
-    rows = []
-    for p in iter_pages():
-        state, note = _page_state(p, pol, today)
-        rows.append((state, p.id, note))
-    rows.sort(key=lambda r: (_ORDER.index(r[0]), r[1]))
+    report = sweep_status()
+    rows = report["rows"]
+    counts = report["counts"]
+    attention = report["attention"]
 
     print(f"# Verify sweep — {len(rows)} pages\n")
-    for state, pid, note in rows:
-        print(f"{state:<10} {pid:<34} {note}")
+    for r in rows:
+        print(f"{r['state']:<12} {r['id']:<34} {r['note']}")
 
-    counts = {s: sum(1 for r in rows if r[0] == s) for s in _ORDER}
     summary = ", ".join(f"{counts[s]} {s}" for s in _ORDER if counts[s])
-    attention = sum(counts[s] for s in _ATTENTION)
     print(f"\nsummary: {summary}  ({attention} need attention)")
 
     if strict and attention:
