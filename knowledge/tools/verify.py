@@ -15,7 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import sys
 
-from _common import KB_ROOT, iter_pages, load_manifest, parse_page
+from _common import KB_ROOT, effective_confidence, iter_pages, load_manifest, parse_page
 
 
 def find_page(page_id: str):
@@ -32,9 +32,13 @@ def run(page_id: str) -> int:
         print(f"no page with id '{page_id}'", file=sys.stderr)
         return 2
 
+    eff, decayed_by, age = effective_confidence(page.frontmatter, m)
+    conf_display = f"{page.frontmatter.get('confidence')}"
+    if decayed_by > 0:
+        conf_display += f" (effective={eff}, aged {age}d)"
     print(f"# Verify: {page.id}\n")
     print(f"status={page.frontmatter.get('status')}  "
-          f"confidence={page.frontmatter.get('confidence')}  "
+          f"confidence={conf_display}  "
           f"last_verified={page.frontmatter.get('last_verified')}\n")
 
     srcs = page.frontmatter.get("sources") or []

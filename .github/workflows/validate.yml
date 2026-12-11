@@ -29,3 +29,5 @@ jobs:
       - name: kb verify --all
         working-directory: knowledge
         run: python3 tools/kb.py verify --all
+      - name: Run retrieval, decay, and golden eval tests
+        run: python3 -m unittest discover -s tests -v

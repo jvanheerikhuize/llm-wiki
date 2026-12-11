@@ -87,3 +87,63 @@ def confidence_band(value: float, manifest: dict) -> str:
         if value >= band["min"]:
             return band["label"]
     return "low"
+
+
+def _parse_iso_date(value: Any) -> datetime.date | None:
+    if not value:
+        return None
+    if isinstance(value, datetime.datetime):
+        return value.date()
+    if isinstance(value, datetime.date):
+        return value
+    try:
+        return datetime.date.fromisoformat(str(value))
+    except (ValueError, TypeError):
+        return None
+
+
+def effective_confidence(
+    fm: dict[str, Any],
+    manifest: dict[str, Any] | None = None,
+    today: datetime.date | None = None,
+) -> tuple[float, float, int]:
+    """Compute read-time decayed confidence without mutating stored files.
+
+    Stored `confidence` records how well a page was checked when it was last
+    verified. Past `decay_grace_days` from the most recent anchor date
+    (`last_verified`, falling back to `updated`, then `created`), the effective
+    score decays exponentially with `decay_half_life_days` toward `decay_floor`
+    (never exceeding stored confidence). Re-verification restores the full
+    stored score.
+
+    Returns `(effective, decayed_by, age_days)`.
+    """
+    try:
+        stored = float(fm.get("confidence", 0.0) or 0.0)
+    except (ValueError, TypeError):
+        return 0.0, 0.0, 0
+
+    pol = (manifest or load_manifest()).get("confidence_policy", {})
+    grace = int(pol.get("decay_grace_days", pol.get("verified_max_age_days", 180)))
+    half_life = float(pol.get("decay_half_life_days", 180))
+    floor = float(pol.get("decay_floor", 0.1))
+
+    today = today or datetime.date.today()
+    anchor = None
+    for key in ("last_verified", "updated", "created"):
+        anchor = _parse_iso_date(fm.get(key))
+        if anchor is not None:
+            break
+
+    if anchor is None:
+        return round(stored, 3), 0.0, 0
+
+    age = max(0, (today - anchor).days)
+    if age <= grace or half_life <= 0 or stored <= 0.0:
+        return round(stored, 3), 0.0, age
+
+    overdue = age - grace
+    decayed = stored * (0.5 ** (overdue / half_life))
+    effective = round(max(min(stored, floor), decayed), 3)
+    decayed_by = round(max(0.0, stored - effective), 3)
+    return effective, decayed_by, age
