@@ -11,7 +11,7 @@ Design-System: asdlc-meta-designsystem@latest
 
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
-| **CLI & Toolchain** | **Python 3.10+** + **`PyYAML`** + **`jsonschema`** (`knowledge/tools/kb.py`) | Zero-service command-line toolchain (`scaffold`, `new`, `ingest`, `search`, `index`, `lint`, `verify`, `viz`, `purge`). |
+| **CLI & Toolchain** | **Python 3.10+** + **`PyYAML`** + **`jsonschema`** (`knowledge/tools/kb.py`) | Zero-service command-line toolchain (`scaffold`, `new`, `ingest`, `search` (BM25 + read-time decay), `context` (token-budgeted pack), `eval` (golden retrieval metrics), `index`, `lint`, `verify`, `viz`, `purge`). |
 | **Manifest & Schema** | **`knowledge/manifest.yaml`** -> **`knowledge/_schema/frontmatter.schema.json`** | Single source of truth generating Draft 2020-12 JSON Schema and page templates (`knowledge/_templates/*.md`). |
 | **Binary Ingestion Adapters** | **`plaintext`** (stdlib), **`markitdown`** (Microsoft MarkItDown), **`docling`** (IBM Docling) | Pluggable extraction pipeline (`knowledge/ingest/adapters/`) converting raw documents into SHA-256-linked `wiki/sources/*.md` pages. |
 | **Static Site Visualization** | **`mkdocs-material`** + **`pymdown-extensions`** + **`mkdocs-redirects`** + **`3d-force-graph`** | Primary static knowledge graph and searchable wiki published to GitHub Pages root (`/`). |
@@ -22,8 +22,9 @@ Design-System: asdlc-meta-designsystem@latest
 ## Directory Layout
 
 - `.specs/records/` — Hidden atomic epistemic specification records (`ASM`, `FCT`, `QST`, `REQ`, `SPC`).
-- `specs/` — Auto-generated agent-facing specifications (`specs/README.md`, `specs/SPC-0001.md`, `specs/SPC-0002.md`).
-- `knowledge/manifest.yaml` — Declarative knowledge base schema, confidence policy, lint toggles, and adapter priority.
-- `knowledge/tools/` — `kb.py` CLI and subcommands (`scaffold.py`, `new.py`, `ingest_cmd.py`, `search.py`, `lint.py`, `verify.py`, `viz.py`, `purge.py`, `mkdocs_hooks.py`).
+- `specs/` — Auto-generated agent-facing specifications (`specs/README.md`, `specs/SPC-0001.md`, `specs/SPC-0002.md`, `specs/SPC-0003.md`).
+- `knowledge/manifest.yaml` — Declarative knowledge base schema, confidence & decay policy, lint toggles, and adapter priority.
+- `knowledge/tools/` — `kb.py` CLI and subcommands (`scaffold.py`, `new.py`, `ingest_cmd.py`, `search.py`, `context.py`, `eval_cmd.py`, `lint.py`, `verify.py`, `viz.py`, `purge.py`, `mkdocs_hooks.py`).
+- `knowledge/_eval/golden.json` — Versioned task-shaped golden query fixture for `kb eval` and retrieval regression tests (`tests/`).
 - `knowledge/raw/` — Immutable ingested source artifacts.
 - `knowledge/wiki/` — Interlinked wiki pages (`sources/`, `entities/`, `concepts/`, `index.md`, `tags.md`).
