@@ -9,6 +9,7 @@
 | [`SPC-0001`](SPC-0001.md) | `skeleton` | `active` | **100%** | — | Declarative manifest, source ingestion, and deterministic lint skeleton |
 | [`SPC-0002`](SPC-0002.md) | `feature` | `active` | **100%** | SPC-0001 | Ranked search, claim verification, and interactive knowledge graph visualization |
 | [`SPC-0003`](SPC-0003.md) | `feature` | `active` | **100%** | SPC-0002 | BM25 ranked retrieval, read-time confidence decay, budgeted context packs, and golden evaluation |
+| [`SPC-0004`](SPC-0004.md) | `feature` | `active` | **100%** | SPC-0003 | Tool server, candidate judgement, and reusable target-repository scaffolding |
 
 ## Open Assumptions (Provisional Grounds)
 
