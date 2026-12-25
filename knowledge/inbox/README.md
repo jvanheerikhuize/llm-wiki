@@ -16,7 +16,8 @@ For each file the KB will:
 4. **clear** the original out of this inbox.
 
 You'll get a per-file progress line and a final tally. Re-running is safe:
-already-ingested files are skipped.
+already-ingested files are skipped. A file whose name matches one in `raw/` but
+whose content differs is reported as failed and stays here: rename it and re-run.
 
 > After ingesting, the source pages are **drafts**. Summarise them, link them to
 > entity/concept pages with `[[wikilinks]]`, append a line to `log.md`, and run

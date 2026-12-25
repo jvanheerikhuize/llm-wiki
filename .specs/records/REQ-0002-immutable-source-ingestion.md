@@ -12,3 +12,7 @@ The ingestion pipeline MUST copy incoming documents into an immutable raw archiv
 - Given a new document placed in the ingestion inbox
 - When the ingestion operation runs
 - Then the raw artifact is archived immutably, a source page is stamped with its digest, and the inbox is cleared
+
+- Given an inbox document whose name matches a raw artifact with different content
+- When the ingestion operation runs
+- Then the operation reports a failure, and both the inbox document and the raw artifact are left unchanged
