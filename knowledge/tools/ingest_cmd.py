@@ -196,11 +196,20 @@ def _run_batch(m: dict, adapter: str | None) -> int:
         return 0
 
     print(f"ingesting {len(files)} file(s) from {inbox.relative_to(KB_ROOT)}/ ...\n")
+    sys.path.insert(0, str(KB_ROOT))
+    from ingest.adapters.base import sha256_of
+
     n_ok = n_skip = n_err = 0
     for src in files:
         dest = raw_root / src.name
         if dest.exists():
-            # raw/ is immutable; don't clobber. Ingest reflects the existing copy.
+            # raw/ is immutable; don't clobber. Only an identical file may be
+            # treated as the existing copy, since that path clears the inbox.
+            if sha256_of(src) != sha256_of(dest):
+                print(f"  ✗ {src.name}: a different file with that name is already "
+                      "in raw/ — rename it and re-run")
+                n_err += 1
+                continue
             print(f"  • {src.name}: already in raw/ — ingesting existing copy")
         else:
             shutil.copy2(src, dest)
